@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; width: 300px; padding: 14px;
+      font: 13px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      color: #1f2328; background: #fff;
+    }
+    h1 { font-size: 15px; margin: 0 0 12px; display: flex; justify-content: space-between; align-items: center; }
+    h2 { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: #59636e; margin: 16px 0 6px; }
+    .row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .host { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    select, button { font: inherit; }
+    select { padding: 3px 6px; border-radius: 6px; border: 1px solid #d0d7de; background: #f6f8fa; color: inherit; }
+    ul { list-style: none; margin: 0; padding: 0; max-height: 220px; overflow-y: auto; }
+    li { display: flex; align-items: center; gap: 8px; padding: 5px 0; border-bottom: 1px solid #eaeef2; }
+    li .name { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .badge { font-size: 11px; padding: 1px 7px; border-radius: 10px; }
+    .allow { background: #dafbe1; color: #116329; }
+    .block { background: #ffebe9; color: #a40e26; }
+    .del { border: none; background: none; cursor: pointer; color: #59636e; padding: 2px 4px; }
+    .del:hover { color: #a40e26; }
+    .muted { color: #59636e; }
+    @media (prefers-color-scheme: dark) {
+      body { background: #1f2328; color: #e6edf3; }
+      select { background: #2d333b; border-color: #444c56; }
+      li { border-color: #30363d; }
+      h2, .muted, .del { color: #9198a1; }
+      .allow { background: #12361f; color: #7ee2a8; }
+      .block { background: #4a1219; color: #ffa198; }
+    }
+  </style>
+</head>
+<body>
+  <h1>Garde-onglets <label class="row"><input type="checkbox" id="enabled"> Activé</label></h1>
+
+  <h2>Ce site</h2>
+  <div id="current"></div>
+
+  <h2>Sites enregistrés</h2>
+  <ul id="list"></ul>
+  <p id="empty" class="muted">Aucun site enregistré.</p>
+
+  <script src="popup.js"></script>
+</body>
+</html>

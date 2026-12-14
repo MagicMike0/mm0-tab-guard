@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "Garde-onglets",
+  "version": "1.1.0",
+  "description": "Demande confirmation avant qu'un site ouvre un nouvel onglet ou une nouvelle fenêtre.",
+  "permissions": ["storage", "activeTab", "tabs", "webNavigation"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Garde-onglets",
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["inject.js"],
+      "run_at": "document_start",
+      "all_frames": true,
+      "match_origin_as_fallback": true,
+      "world": "MAIN"
+    },
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_start",
+      "all_frames": true,
+      "match_origin_as_fallback": true
+    }
+  ]
+}
